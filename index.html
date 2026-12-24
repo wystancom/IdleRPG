@@ -1799,6 +1799,9 @@ body #app .sheet20 button.main,body #app #sheet[data-name="guide20"] .guide20 .m
 #app .cinema23 .switch23 .chosen23:hover{background:#e0c293}
 #app .cinema23 .slot23:focus-visible{outline:1px solid #e0c293;outline-offset:-2px}
 
+#app .cue22.learn24{min-height:56px;background-image:linear-gradient(90deg,#241918de,#34201888 36%,#120f0ed9),var(--stop0);color:#ffe1a7;border-color:#bc9c6b}
+#app .cue22.learn24 b{font-size:16px}
+@media(max-width:370px){#app .cue22.learn24 b{font-size:14px}}
 </style></head><body>
 <main id="app"><header id="header"></header><div id="screen" tabindex="-1"><div class="bannerBack"><div class="cap">小兴安岭　/　1977 年冬</div><h1>第七勘探队</h1><h3>卷一　林海雪原的末班车</h3><p>若封面停在这里，请先下载 HTML 文件，再用系统浏览器打开。试玩需要允许 JavaScript 运行。</p></div></div><nav id="nav" aria-label="切换界面"></nav><div id="overlay" hidden><section id="sheet" class="paper" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></section></div><div id="toast" role="status"></div></main>
 <script>'use strict';
@@ -3343,7 +3346,7 @@ function settings(){
  pop('设置与进度',`<div class="split bot"><strong>战斗播放速度</strong><div class="row g6">${[1,2,4].map(x=>bt('speedTo:'+x,x+'×','chip '+(prefs.speed===x?'pine':''))).join('')}</div></div>
  <div class="grid2">${bt('audio','音效　'+(prefs.audio?'开':'关'))+bt('motion','减弱动态　'+(prefs.quiet?'开':'关'))}</div>
  <div class="soft top"><b>${bad?'本机存档异常':localOK?'本地自动保存':'当前无法写入本机存档'}</b><p class="sm t6">${bad?'原记录已保留，重置会清除本机本游戏记录。':''+status21()+''}</p></div>
- <div class="line col g6">${bt('help','玩法说明')+(page==='front'?'':bt('title','保存并返回封面'))+bt('resetAsk','重新开始本卷','btn clear red')}</div>`,'settings')
+ <div class="line col g6">${bt('help','玩法说明')+(page==='front'?'':bt('title','保存并返回封面'))+bt('resetAsk','清除本机存档并重开','btn clear red')}</div>`,'settings')
 }
 function report(){
  pop('最近的外勤回执',(g.log.length?g.log.map(([n,len,p,q,count,imgs,pts,passed,total,store,at,rank])=>`<div class="boxrow"><div class="stretch">${label('第 '+fmt(n)+' 段　/　'+len+' 段行程')}<p class="t6">零件 +${p}　调查 +${q}　珍品 ×${count}</p>${pts!=null?'<small>'+locName(at)+' · '+watchNames[rank]+'　训练 +'+pts+'　班末胜 '+passed+'/'+total+'<br>工台暂存　零件 +'+store[0]+'　讲义 +'+store[1]+'</small>':''}<small>${imgs.length?'新入册　'+imgs.map(x=>lootNames[x]).join('、'):'经验 +'+len*6}</small></div></div>`).join(''):'<p>队伍刚刚出发。每次收获都将自动登记。</p>')+bt('close','返回','btn top'))
@@ -4805,7 +4808,7 @@ function watch10(){
  ['budget','零件  '+num12(g.p)],['map','调查  '+num12(g.q)],
  ['team','勘探队等级'],['settings','设置与帮助'],['walkReport','巡线记录'],['title',demoHold?'退出试玩':'返回标题']
  ];
- pop('外勤记录　·　第七勘探队',(!demoHold&&!g.xp17?bind22()+docket23():'')+'<h3>'+a[1]+'</h3><p class="sm bot">'+a[2]+'</p>'+bt(a[0],a[3]+'　›','btn pine')+
+ pop('外勤记录　·　第七勘探队',(!demoHold&&!g.xp17?learnButton24()+bind22()+docket23():'')+'<h3>'+a[1]+'</h3><p class="sm bot">'+a[2]+'</p>'+bt(a[0],a[3]+'　›','btn pine')+
  '<div class="grid2 top">'+list.map(([act,lab])=>bt(act,lab)).join('')+'</div>','watch10')
 }
 // 四卷续篇。记录以每站回执为准，结局由四次关口决定与十二份实地物证共同生成。
@@ -7506,7 +7509,26 @@ function controls10(){
  if(ss)poly([[879,33],[901,48],[879,63]],cream);else{rect(877,32,6,29,cream);rect(892,32,6,29,cream)}
  hot(forest?'pause7':'cruise',ss?'继续':'暂停',839,2,102,94)
 }
+function offerStrip24(flat){
+ if(!offer24||offer24.z!==z||!canLearn24()||sheet||document.hidden||z.capped||pinned23(z))return;
+ const now=performance.now();
+ if(offer24.at===null){offer24.at=now;z.offered24=true}
+ if(autoHunt&&now-offer24.at>16000){offer24=null;return}
+ const x=flat?28:50,y=310,w=flat?840:841,h=108;
+ panel(x,y,w,h,'#0e181ff2','#b5996ede',7,1.8);
+ rect(x+3,y+7,5,h-14,'#bc8951');stamp('icmap',x+64,y+54,70,62);
+ txt(autoHunt?'已接续本机存档':'本机存档 · 暂停中',x+115,y+37,28,'#eee1c5','left',580,267,true);
+ txt('演练保留原进度',x+115,y+75,24,'#c2c4bd','left',450,250,true);
+ panel(x+377,y+13,356,81,'#5c402ee8','#cfa673',6,1.6);
+ txt('序章漫画与教学  ›',x+555,y+54,32,'#ffebc2','center',560,320,true);
+ hot('learn24','补玩序章漫画与新手教学，保留当前进度',x,y,745,h);
+ const a=x+w-51,b=y+h*.5;
+ line(a-13,b-13,a+13,b+13,'#dac8a6',3);line(a+13,b-13,a-13,b+13,'#dac8a6',3);
+ hot('hide24','关闭补玩提示',x+745,y,w-745,h)
+}
+
 function top7(flat=false){
+ offerStrip24(flat);
  const s=p?.walk?location8(p):r?.site??post(z),j=r?.trail??currentTrail(z);
  const single=p?.walk?.kind;
  if(!flat)rect(0,0,W,281,ramp(0,281,'#070c12ef','#0a1219a3','#11182000'));
@@ -10494,7 +10516,7 @@ function strip22(i,read=false){
  const next=read?(last?'leave22':'read22:'+(i+1)):(last?'go20':'next20');
  const hear=read?'':ib('audio',prefs.audio?'audio':'mute',prefs.audio?'关闭音效':'开启音效');
  const right=last?(read?'结束回看':'走进雪林'):'翻　页';
- return '<main class="comic20 panel22 seq22-'+i+'"><header><div><small>'+where+'</small><h2'+(read?' id="sheetTitle"':'')+'><i>序章</i>'+title+'</h2></div>'+hear+bt(read?'leave22':'skip20',read?'关闭　×':'跳过漫画','txt20')+'</header><section>'+panes+'</section><footer>'+bt(back,i?'‹ 上一页':read?'‹ 返回':'‹ 首页','txt20')+'<span>0'+(i+1)+'　/　0'+book20.length+'</span>'+bt(next,right+'　→','next20')+'</footer></main>'
+ return '<main class="comic20 panel22 seq22-'+i+'"><header><div><small>'+where+'</small><h2'+(read?' id="sheetTitle"':'')+'><i>'+(replay20?'演练':'序章')+'</i>'+title+'</h2></div>'+hear+bt(read?'leave22':'skip20',read?'关闭　×':'跳过漫画','txt20')+'</header><section>'+panes+'</section><footer>'+bt(back,i?'‹ 上一页':read?'‹ 返回':replay20?'‹ 退出演练':'‹ 首页','txt20')+'<span>0'+(i+1)+'　/　0'+book20.length+'</span>'+bt(next,right+'　→','next20')+'</footer></main>'
 }
 function openComic20(i){
  leaf20=i;
@@ -10561,21 +10583,22 @@ function equip20(){
 function done20(){
  const x=crew(g).items.find(k=>k.id===g.open20?.drop&&k.who===-1&&k.s===0);if(!x)return;
  putOn(crew(g),2,x);g.open20={step:'darkroom'};save();sample20('gear',.55);
- if(replay20){front();toast('序章回放结束，已回到原存档。');return}
+ g.intro24=true;
  active=null;filmView(-1);toast('马川已换上'+kitLabel(x)+'　·　旧枪已收好')
 }
 function guide20(){
  pop('第一张行车单','<div class="guide20"><p>小队会沿七支线自动前进。先查清红松道班房，再沿线追那趟车。</p>'+
- [['上方','点「第一日 · 任务」查目标。「总部」管理物资与远征。'],['外勤','点沿途目标拾取、拍照或追查。战斗时点头像看队员，灯亮后可合击。'],['队伍','换人、装装备、安排留营工作。'],['刷装','点左上站名选关、查看收益或恢复推进。'],['调度','排班、训练，查看挂机收益。'],['村庄','换物资、配药，给放映队送底片。'],['档案','回看五卷漫画、照片和线索。']].map(([k,v])=>'<div><b>'+k+'</b><span>'+v+'</span></div>').join('')+main('close','开始第一日外勤　→')+bt('sq_pin:0','只刷装备　·　留在 1-1','btn pine t6')+'</div>','guide20')
+ [['上方','点「第一日 · 任务」查目标。「总部」管理物资与远征。'],['外勤','点沿途目标拾取、拍照或追查。战斗时点头像看队员，灯亮后可合击。'],['队伍','换人、装装备、安排留营工作。'],['刷装','点左上站名选关、查看收益或恢复推进。'],['调度','排班、训练，查看挂机收益。'],['村庄','换物资、配药，给放映队送底片。'],['档案','回看五卷漫画、照片和线索。']].map(([k,v])=>'<div><b>'+k+'</b><span>'+v+'</span></div>').join('')+(replay20?main('end24','演练完成　·　返回原进度　→'):main('close','开始第一日外勤　→')+bt('sq_pin:0','只刷装备　·　留在 1-1','btn pine t6'))+'</div>','guide20')
 }
 const oldFront20=front;
 front=function(){
- if(replay20){g=replay20.g;demoHold=null;autoHunt=replay20.auto;runSpeed=replay20.speed;replay20=null;active=null;cruise=null;trial=false;hike8='';}
+ if(replay20)return return24();
  return oldFront20()
 };
 const oldSettings20=settings;
 settings=function(){
- if(hike8==='intro')pop('雪地徒步','<p>首次搜寻会停步等你。点倒木或「搜寻」继续。沿途可把灯拖向前方，按住照亮物资、动物或脚印。点左上角看手记，右上角可变速、暂停或隐藏界面。</p><div class="grid2 top">'+bt('audio','音效　'+(prefs.audio?'开':'关'))+bt('motion','减弱动态　'+(prefs.quiet?'开':'关'))+'</div>'+bt('close','继续徒步','btn pine top')+bt('title','返回首页','btn glass top'),'settings');
+ if(replay20&&hike8!=='intro')return pop('序章演练','<p>当前使用临时队伍，原有存档会保留。</p>'+main('close','继续演练')+bt('end24','结束演练，返回原进度','btn glass top'),'practice24');
+ if(hike8==='intro')pop('雪地徒步','<p>首次搜寻会停步等你。点倒木或「搜寻」继续。沿途可把灯拖向前方，按住照亮物资、动物或脚印。点左上角看手记，右上角可变速、暂停或隐藏界面。</p><div class="grid2 top">'+bt('audio','音效　'+(prefs.audio?'开':'关'))+bt('motion','减弱动态　'+(prefs.quiet?'开':'关'))+'</div>'+bt('close','继续徒步','btn pine top')+bt('title',replay20?'结束演练，返回原进度':'返回首页','btn glass top'),'settings');
  else oldSettings20();
  if(sheet!=='settings')return;
  const back=(!demoHold&&!bad&&page==='front'&&(g.stage>0||g.open20))?bt('replay20','重温序章　·　漫画与新手演练','btn glass replayBtn20'):'';
@@ -10599,7 +10622,7 @@ execute=function(input){
 if(op==='read22')return read22(+num);
  if(op==='leave22'&&sheet==='story22'){closeSheet();mix20();sample20('page',.2);return}
  if(op==='settings'&&page==='front'){settings();mix20();sample20('page',.22);return}
- if(op==='replay20'&&page==='front'&&sheet==='settings'&&!demoHold&&!bad){replay20={g,auto:autoHunt,speed:runSpeed};g=newGame();return openComic20(0)}
+ if(op==='replay20'&&page==='front'&&sheet==='settings'&&!demoHold&&!bad)return practice24(false);
  if(page==='comic20'){
   if(op==='prev20'||op==='next20'){sample20('page',.26);return openComic20(Math.max(0,Math.min(book20.length-1,leaf20+(op==='next20'?1:-1))))}
   if(op==='skip20'||op==='go20'){sample20('gear',.23);return hike20()}
@@ -10610,6 +10633,7 @@ if(op==='read22')return read22(+num);
  }
  if(op==='loot20'&&g.open20?.step==='swap')return equip20();
  if(op==='wear20'&&page==='fit20')return done20();
+ if(replay20&&op==='dispatch'&&g.stage===2&&page==='deploy')return guide20();
  if(op==='hint20'&&hike8==='intro')return settings();
  if(hike8==='intro'&&op==='next8'||op==='walkIntro')return;
  if(op==='title')checkpoint20();
@@ -10630,6 +10654,9 @@ let reportStage21=-1,depth21=0,stamp21=0,err21=false;
 const int21=(v,a,b,f=a)=>Number.isInteger(v)&&v>=a&&v<=b?v:f;
 const num21=(v,max,low=0)=>Number.isFinite(v)?Math.max(low,Math.min(v,max)):low;
 function status21(){
+ return '森铁夜勤 · 24　'+saveStatus24()
+}
+function saveStatus24(){
  if(collision21)return '另一页面已更新进度。本页停止写入，重新载入后继续。';
  if(!localOK)return '浏览器没有允许写入。暂时不要关闭本页，检查是否可用本地存储。';
  const t=(farCamp17?.old||demoHold?.g||g).resume21?.at;
@@ -10863,6 +10890,10 @@ function main20Fallback(){if(g.open20?.step==='swap')equip20();else filmView(-1)
 const actions21=execute;
 execute=function(input){
  if(gate21)return actions21(input);
+ if(input==='learn24')return request24();
+ if(input==='hide24'){offer24=null;persist21();return}
+ if(offer24?.at!=null)offer24=null;
+ if(replay20&&(input==='title'||input==='end24'||(sheet==='guide20'&&input==='close')))return return24();
  if(input==='start'&&page==='front'&&!bad&&!demoHold&&g.resume21?.v===1&&(g.stage>0||g.open20)){
    unlock20();return continue21()
  }
@@ -10878,7 +10909,63 @@ execute=function(input){
    }
  }
 };
-function boot21(){
+function boot21(){entry24()}
+// 旧版没有独立的教学完成标记。恢复进度照常进行，补玩只使用临时队伍。
+let offer24=null;
+function canLearn24(){
+ return !gate21&&!bad&&!demoHold&&!farCamp17&&!replay20&&!g.xp17&&!inGrove()&&g.stage===3&&page==='field'
+}
+function learnButton24(){
+ return bt('learn24','<span>从头体验</span><b>序章漫画与教学　›</b>','cue22 learn24')
+}
+function tutorialLink24(){
+ try{
+   const url=new URL(window.location.href);
+   if(url.searchParams.get('intro')!=='1')return false;
+   url.searchParams.delete('intro');
+   try{window.history.replaceState(window.history.state,'',url.href)}catch{}
+   return true
+ }catch{return false}
+}
+function practice24(back){
+ offer24=null;
+ replay20={g,auto:autoHunt,speed:runSpeed,back,trail:lastTrail21,receipt:lastReceipt,route:route21,film:film21};
+ cruise=null;active=null;lastTrail21=null;trial=false;hike8='';
+ g=newGame();autoHunt=true;runSpeed=1;
+ openComic20(0)
+}
+function return24(){
+ const a=replay20;
+ if(!a)return;
+ replay20=null;demoHold=null;active=null;cruise=null;trial=false;hike8='';
+ g=a.g;autoHunt=a.auto;runSpeed=a.speed;lastTrail21=a.trail;lastReceipt=a.receipt;route21=a.route;film21=a.film;
+ closeSheet(false);
+ if(a.back){
+   page='front';continue21();
+   if(page==='field'&&!sheet)toast(autoHunt?'已回到原来的外勤进度':'已回到原进度　·　点右上角 ▶ 继续')
+ }else{oldFront20();toast('原来的队伍与进度已保留。')}
+}
+function request24(){
+ if(!canLearn24()||sheet&&sheet!=='watch10')return;
+ unlock20();
+ if(sheet==='watch10')closeSheet(false);
+ offer24=null;
+ persist21();
+ if(collision21)return;
+ practice24(true)
+}
+function entry24(){
+ if(!bad&&tutorialLink24()){
+   gate21=false;
+   if(g.stage>0||g.open20)practice24(true);
+   else{openComic20(0);persist21()}
+   return
+ }
+ if(!bad&&g.stage===3&&!g.open20&&!g.intro24&&!g.offered24&&!pinned23(g))offer24={z:g,at:null};
+ startBoot24()
+}
+
+function startBoot24(){
  const load=!bad&&(g.stage>0||g.open20);
  if(!load){gate21=false;front()}
  else{
